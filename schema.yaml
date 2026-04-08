@@ -1,0 +1,56 @@
+---
+title: Docker Container Instance
+schemaVersion: 1.1.0
+locale: "en"
+
+variableGroups:
+  - title: Network
+    variables:
+      - compartment_id
+      - vcn_id
+      - subnet_id
+      - sami_token
+  - title: Container
+    variables:
+      - image_url
+      - sami_module
+
+variables:
+  compartment_id:
+    title: Compartment
+    type: oci:identity:compartment:id  # ← This WORKS reliably
+    required: true
+
+  vcn_id:
+    title: VCN OCID
+    description: Paste VCN OCID from selected compartment
+    type: string  # ← Manual (pickers fail)
+    required: true
+
+  subnet_id:
+    title: Subnet OCID  
+    description: Paste subnet OCID from selected VCN
+    type: string  # ← Manual (pickers fail)
+    required: true
+
+  image_url:
+    title: Docker Image
+    type: string
+
+  region:
+    title: region
+    description: Provide region to deploy
+    type: oci:identity:region:name
+    required: true
+
+  sami_token:
+    title: Provide your SAMI Token
+    type: string
+    default: "default_value"
+    required: true
+
+  sami_module:
+    title: SAMI Module name
+    type: string
+    default: "module"
+    required: true
